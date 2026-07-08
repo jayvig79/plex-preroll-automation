@@ -1,0 +1,6 @@
+config.env
+plex_prerolls.txt
+.prerolls_state
+.prerolls_current
+*.log
+.DS_Store
