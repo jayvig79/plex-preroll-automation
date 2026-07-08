@@ -61,7 +61,7 @@ Plex Server
 Clone the repository.
 
 ```bash
-git clone https://github.com/<yourusername>/plex-preroll-automation.git
+git clone https://github.com/jayvig79/plex-preroll-automation.git
 cd plex-preroll-automation
 ```
 
