@@ -23,6 +23,17 @@ Simply add, remove, rename, or replace preroll videos in your preroll directory 
 
 ---
 
+## Quick Start
+
+```bash
+git clone https://github.com/jayvig79/plex-preroll-automation.git
+cd plex-preroll-automation
+chmod +x install.sh
+./install.sh
+```
+
+---
+
 ## How it Works
 
 ```
@@ -58,57 +69,37 @@ Plex Server
 
 ## Installation
 
-Clone the repository.
+If you followed the Quick Start above, continue here.
+
+Run the installer:
 
 ```bash
 git clone https://github.com/jayvig79/plex-preroll-automation.git
 cd plex-preroll-automation
 ```
 
-Copy the example configuration.
+Make the installer executable.
 
 ```bash
-cp config.env.example config.env
+chmod +x install.sh
 ```
 
-Edit:
-
-```text
-config.env
-```
-
-Configure:
-
-- PREROLL_DIR
-- SCRIPT_DIR
-- PLEX_URL
-- PLEX_TOKEN
-
-Make the scripts executable.
+Run the installer.
 
 ```bash
-chmod +x *.sh
+./install.sh
 ```
 
-Generate the initial preroll list.
+The installer will:
 
-```bash
-./generate_prerolls.sh
-```
-
-Update Plex.
-
-```bash
-./update_plex_prerolls.sh
-```
-
-(Optional) Configure cron.
-
-Example:
-
-```cron
-*/5 * * * * /path/to/plex-preroll-automation/watch_prerolls.sh >/dev/null 2>&1
-```
+- Prompt for your preroll directory
+- Prompt for your Plex server URL
+- Prompt for your Plex API token
+- Create `config.env`
+- Make all scripts executable
+- Optionally generate the initial preroll list
+- Optionally update Plex
+- Display instructions for enabling automatic monitoring with cron
 
 ---
 
@@ -117,26 +108,46 @@ Example:
 | Variable | Description |
 |-----------|-------------|
 | PREROLL_DIR | Folder containing preroll videos |
-| SCRIPT_DIR | Folder containing these scripts |
 | PLEX_URL | Plex server URL |
 | PLEX_TOKEN | Plex API token |
-| PREROLL_FILE | Generated preroll list |
+
+---
+
+## Automatic Monitoring
+
+To keep Plex synchronized automatically, schedule the watcher with cron.
+
+Example:
+
+```cron
+*/5 * * * * /path/to/plex-preroll-automation/watch_prerolls.sh >/dev/null 2>&1
+```
+
+Replace `/path/to/plex-preroll-automation` with the directory where you installed the project.
+
+The watcher will:
+
+- Detect when preroll `.mp4` files are added, removed, renamed, or replaced
+- Regenerate the preroll list
+- Update Plex automatically through the Plex API
+
+No manual intervention is required after cron is configured.
 
 ---
 
 ## Usage
 
-Add a new preroll.
+1. Copy a new `.mp4` preroll into your preroll folder.
+
+Example:
 
 ```
 Marvel.mp4
 ```
 
-Wait for the watcher to detect the change.
+The watcher detects the change, regenerates the preroll list, and updates Plex automatically.
 
-Plex is automatically updated.
-
-Nothing else required.
+No manual intervention is required.
 
 ---
 
@@ -145,15 +156,14 @@ Nothing else required.
 ```
 plex-preroll-automation/
 
-config.env.example
-
-generate_prerolls.sh
-watch_prerolls.sh
-update_plex_prerolls.sh
-
-README.md
-LICENSE
-.gitignore
+├── install.sh
+├── generate_prerolls.sh
+├── update_plex_prerolls.sh
+├── watch_prerolls.sh
+├── config.env.example
+├── README.md
+├── LICENSE
+└── .gitignore
 ```
 
 ---
@@ -174,5 +184,4 @@ This project was inspired by the desire to eliminate the manual process of maint
 
 Jason Viglione
 
-GitHub:
-https://github.com/jayvig79
+GitHub: **@jayvig79**
