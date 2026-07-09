@@ -3,6 +3,8 @@
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 source "$SCRIPT_DIR/config.env"
 
+PREROLL_FILE="$SCRIPT_DIR/plex_prerolls.txt"
+
 if [ ! -f "$PREROLL_FILE" ]; then
     echo "ERROR: Preroll file not found:"
     echo "  $PREROLL_FILE"
