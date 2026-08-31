@@ -26,7 +26,7 @@ Simply add, remove, rename, or replace preroll videos in your preroll directory 
 ## Quick Start
 
 ```bash
-git clone https://github.com/jayvig79/plex-preroll-automation.git
+git clone https://github.com/Studio79/plex-preroll-automation.git
 cd plex-preroll-automation
 chmod +x install.sh
 ./install.sh
@@ -182,6 +182,6 @@ This project was inspired by the desire to eliminate the manual process of maint
 
 ## Author
 
-Jason Viglione
+A Studio79 project by Jason Viglione
 
 GitHub: **@jayvig79**
